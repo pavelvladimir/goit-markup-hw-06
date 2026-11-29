@@ -32,7 +32,7 @@ test("M2.3 M4.2 M4.3 · active navigation, social colours and portfolio overlay"
 });
 
 test("M5.1 · class contract, backdrop, focus trap and all close paths", async ({ page }) => {
-  const bg = page.locator("#service-backdrop");
+  const bg = page.locator("#modal");
   const order = page.getByRole("button", { name: "Order Service" });
   await expect(bg).toBeHidden();
   expect(

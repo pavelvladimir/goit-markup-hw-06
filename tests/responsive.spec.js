@@ -59,7 +59,7 @@ test("M6.3 · mobile menu fills the screen, navigates and closes at tablet width
       (el) => !!(document.querySelector("footer").compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
     ),
   ).toBe(true);
-  await expect(page.locator(".header .logo")).toHaveCSS("padding-top", /1[6-8]px/);
+  await expect(page.locator(".header .logo")).toHaveCSS("padding-top", "16px");
   await expect(page.locator(".navigation")).toBeHidden();
   await menu.evaluate((el) => el.classList.add("is-open"));
   await expect(menu).toBeVisible();
@@ -157,3 +157,30 @@ for (const [kind, width, projectSuffix] of [
     });
   }
 }
+
+test("Mobile base container, tablet contact spacing and footer alignment", async ({ page }) => {
+  for (const width of [300, 320, 767, 768, 1157, 1158]) {
+    await page.setViewportSize({ width, height: 900 });
+    const expectedMax = width < 768 ? 320 : width < 1158 ? 768 : 1158;
+    await expect(page.locator("header .container")).toHaveCSS("max-width", expectedMax + "px");
+    await expect(page.locator(".feature-title").first()).toHaveCSS("font-weight", width < 1158 ? "700" : "500");
+    await expect(page.locator(".footer-social .social-list")).toHaveCSS(
+      "justify-content",
+      width < 768 ? "center" : "flex-start",
+    );
+    if (width >= 768 && width < 1158) {
+      await expect(page.locator(".contacts-list")).toHaveCSS("row-gap", "12px");
+      const contacts = page.locator(".header-contacts .contact-link");
+      for (const item of await contacts.all()) {
+        await expect(item).toHaveCSS("padding-top", "0px");
+        await expect(item).toHaveCSS("padding-bottom", "0px");
+      }
+      const [first, second] = await contacts.evaluateAll((items) =>
+        items.map((el) => el.getBoundingClientRect().toJSON()),
+      );
+      expect(second.top - first.bottom).toBeCloseTo(12, 0);
+    }
+  }
+  const common = fs.readFileSync("css/common.css", "utf8");
+  expect(common).not.toMatch(/@media\s*\(\s*min-width\s*:\s*320px\s*\)/);
+});

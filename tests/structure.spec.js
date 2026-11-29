@@ -25,7 +25,7 @@ test("M1.1 M1.2 · semantic structure, headings and links", async ({ page }) => 
     "team",
     "portfolio",
   ]);
-  await expect(page.locator("main h2")).toHaveText(["Our Features", "Our Team", "Our Portfolio"]);
+  await expect(page.locator("main h2")).toHaveText(["Our features", "Our Team", "Our Portfolio"]);
   for (const name of ["Features", "Team", "Portfolio"]) {
     const link = page.getByRole("navigation").getByRole("link", { name });
     await link.click();
@@ -144,7 +144,7 @@ test("M3.1 M3.2 · desktop geometry, padding, flexbox and hidden heading", async
   await expect(page.locator(".nav-link").first()).toHaveCSS("padding-top", "24px");
   await expect(page.locator(".header-content")).toHaveCSS("height", "72px");
   await expect(page.locator("#hero")).toHaveCSS("height", "600px");
-  const heading = page.getByRole("heading", { name: "Our Features" });
+  const heading = page.getByRole("heading", { name: "Our features" });
   await expect(heading).toHaveCSS("width", "1px");
   await expect(heading).toHaveCSS("clip-path", "inset(100%)");
   await expect(page.locator(".project-caption").first()).toHaveCSS("border-top-width", "0px");
