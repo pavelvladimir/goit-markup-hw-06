@@ -28,7 +28,7 @@ test("HW01.2 · the header has a plain logo, three working fragment links and co
   await expect(header.locator("button, svg")).toHaveCount(0);
   const links = header.locator("nav > ul > li > a");
   await expect(links).toHaveText(["Features", "Team", "Portfolio"]);
-  for (const id of ["features", "team", "portfolio"]) {
+  for (const id of ["features", "team"]) {
     const target = page.locator("#" + id);
     await header.locator('nav a[href="#' + id + '"]').click();
     await expect(page).toHaveURL(new RegExp("#" + id + "$"));
@@ -38,7 +38,7 @@ test("HW01.2 · the header has a plain logo, three working fragment links and co
   await expect(contacts).toHaveText(["info@devstudio.com", "+11 (000) 111-11-11"]);
   await expect(contacts.first()).toHaveAttribute("href", "mailto:info@devstudio.com");
   await expect(contacts.last()).toHaveAttribute("href", "tel:+110001111111");
-  const portfolio = page.locator("footer a#portfolio");
+  const portfolio = header.getByRole("link", { name: "Portfolio", exact: true });
   await expect(portfolio).toHaveAttribute("href", "./hw-06.html#portfolio");
   await portfolio.click();
   await expect(page).toHaveURL(/\/hw-06\.html#portfolio$/);
@@ -100,9 +100,12 @@ test("HW01.5 · each team portrait loads and its alternative text is exactly the
   }
 });
 
-test("HW01.6 · footer has the plain home link and the required description", async ({ page }) => {
-  await expectPlainLogo(page.locator("footer#footer").getByRole("link", { name: "WebStudio", exact: true }));
-  await expect(page.locator("footer#footer > p")).toHaveText(
+test("HW01.6 · footer contains only the home link followed by the description", async ({ page }) => {
+  const footer = page.locator("footer#footer");
+  await expect(footer.locator(":scope > *")).toHaveCount(2);
+  await expect(footer.locator("a")).toHaveCount(1);
+  await expectPlainLogo(footer.locator(":scope > a"));
+  await expect(footer.locator(":scope > a + p")).toHaveText(
     "Increase the flow of customers and sales for your business with digital marketing & growth solutions.",
   );
 });
