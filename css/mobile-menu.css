@@ -13,11 +13,13 @@
   right: 24px;
   top: 24px;
 }
+.menu-nav {
+  margin-bottom: auto;
+}
 .menu-links {
   display: flex;
   flex-direction: column;
   gap: 40px;
-  margin-bottom: auto;
 }
 .menu-link {
   font-size: 36px;

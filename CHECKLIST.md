@@ -6,7 +6,7 @@ Příkaz `pnpm check` spouští kontrolu formátu, validátor HTML a testy v Chr
 
 | ID | Co vyžaduje zadání | Jak to ověřit |
 | --- | --- | --- |
-| M1.1 | Anglický dokument v kořenovém `index.html`, UTF-8, jeden hlavní nadpis, sémantické pořadí header, main, footer a předepsaná ID. Značka loga mimo jediný nav, obě loga vedou na `./index.html`. | Test struktury a HTML-Validate. |
+| M1.1 | Anglický dokument v kořenovém `index.html`, UTF-8, jeden hlavní nadpis, sémantické pořadí header, main, footer a předepsaná ID. Logo v hlavičce je mimo navigaci. Obě loga vedou na `./index.html`. | Test struktury a HTML-Validate. |
 | M1.2 | Funkční lokální kotvy, e-mail a telefon v address mimo navigaci, tlačítko Order Service. Výhody i tým ve výčtech, čtyři jména a role, portréty JPEG s velikostí a anglickým popisem. | Test obsahu, odkazů a fotografií. |
 | M2.1 | Předepsaná struktura images a css, anglické názvy souborů a tříd, konfigurace Prettier. Jediným místním stylesheetem v HTML je main.css. Ten pouze importuje common, header, hero, features, team, portfolio, footer v tomto pořadí, následované moduly dialogu a menu. | Test struktury souborů, importů, platných cest a formátování. |
 | M2.2 | Minifikovaný modern-normalize, jeden požadavek Google Fonts pro obě rodiny, Roboto se zálohou sans-serif na body, Raleway pro logo, zvýrazněné Web. Barvy, bezrozměrný řádkový proklad, velikosti a váhy podle návrhu, třídní selektory, bez !important. | Kontrola zdrojů a vypočtených stylů. Testy používají i lokální kopie písem. |
@@ -21,7 +21,7 @@ Příkaz `pnpm check` spouští kontrolu formátu, validátor HTML a testy v Chr
 | M5.3 | Skrytý nativní checkbox spojený s label, uvnitř span se SVG a span s odkazem na soukromí. Viditelnost fajfky přes opacity. | Test struktury, ovládání klávesnicí a povinného souhlasu. |
 | M6.1 | Mobile-first a viewport, hranice 320 / 768 / 1158 px. Od 320 px žádné vodorovné přetékání. Týmové karty stále 264 px, portfolio a překryv ve všech rozloženích. | Test na hranicích i uvnitř rozsahů, včetně širokého desktopu. |
 | M6.2 | Obsahové JPEG přes src a srcset bez picture. Samostatné mobilní, tabletové a desktopové pozadí hero s min-resolution. Skutečné verze obrázků pro 1× a 2×. | Test rozměrů JPEG, dostupnosti souborů a výběru zdroje při obou hustotách. |
-| M6.3 | Překryv mobilního menu za patičkou vyplňuje obrazovku. Vnitřní div obsahuje zavírací tlačítko, navigační odkazy, kontakty a sociální sítě. Výchozí skrytí a otevření přes .is-open řeší CSS. Výška mobilní hlavičky vychází z paddingu loga. | Test obsahu kontejneru, otevření, navigace, Escape, zavření, přechodu na tablet a výšky hlavičky. |
+| M6.3 | Překryv mobilního menu za patičkou vyplňuje obrazovku. Vnitřní div obsahuje zavírací tlačítko, navigaci `nav > ul`, kontakty a sociální sítě. Výchozí skrytí a otevření přes .is-open řeší CSS. Výška mobilní hlavičky vychází z paddingu loga. | Test struktury navigace, dolního odstupu sociálních odkazů, otevření, zavření, přechodu na cílovou sekci i na tablet a výšky hlavičky. |
 
 ## Výsledek ověření
 

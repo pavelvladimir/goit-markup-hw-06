@@ -8,7 +8,7 @@ test("M1.1 M1.2 · semantic structure, headings and links", async ({ page }) => 
     await page.locator("body > header, body > main, body > footer").evaluateAll((nodes) => nodes.map((n) => n.tagName)),
   ).toEqual(["HEADER", "MAIN", "FOOTER"]);
   await expect(page.locator("header#header nav")).toHaveCount(1);
-  await expect(page.locator("nav")).toHaveCount(1);
+  await expect(page.getByRole("navigation")).toHaveCount(1);
   await expect(page.locator("nav .logo, nav address")).toHaveCount(0);
   await expect(page.locator("header address")).toHaveCount(1);
   await expect(page.locator("#footer")).toHaveCount(1);
