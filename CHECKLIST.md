@@ -1,7 +1,7 @@
 # WebStudio · kontrolní seznam úloh 1–6
 
-První úloha se otevírá v [index.html](./index.html). Finální responzivní web je v [hw-06.html](./hw-06.html).
-Příkaz `pnpm check` ověří formát a HTML obou stránek a spustí testy v Chromiu, Firefoxu a WebKitu.
+První úloha se otevírá v [index.html](./index.html), druhá v [hw-02/index.html](./hw-02/index.html) a finální responzivní web v [hw-06.html](./hw-06.html).
+Příkaz `pnpm check` ověří formát a HTML všech tří stránek a spustí testy v Chromiu, Firefoxu a WebKitu.
 
 ## Připomínky k první úloze
 
@@ -13,6 +13,15 @@ Každému bodu odpovídá jeden scénář v [testech první úlohy](./tests/home
 - [x] **HW01.4** V sekci `#features` je vidět nadpis `Our Features`. Každá ze čtyř položek obsahuje přímo `h3` a `p` s předepsaným textem. Sekce nemá `tabindex` ani stylovací třídy.
 - [x] **HW01.5** Čtyři týmové karty obsahují fotografii, jméno a roli v tomto pořadí. Portréty mají rozměry 264 × 260 a jejich `alt` přesně odpovídá jménu.
 - [x] **HW01.6** Patička obsahuje pouze textový odkaz `WebStudio` na `./index.html` a za ním odstavec s předepsanou větou včetně znaku `&`.
+
+## Druhá úloha
+
+Požadavky z [LMS](https://www.edu.goit.global/uk/learn/49716700/20712526/20712854/homework) ověřují [testy druhé úlohy](./tests/homework-02.spec.js).
+
+- [x] **HW02.1** Samostatná stránka načítá pouze `./css/main.css`. Ten importuje sedm modulů v předepsaném pořadí. Společné styly připojují minifikovaný modern-normalize a jeden požadavek na obě rodiny písem.
+- [x] **HW02.2** Navigace vede na sekce stránky. Tým obsahuje čtyři členy, portfolio šest projektů s názvem a kategorií. Každá karta má vlastní JPEG s rozměry a alternativním textem.
+- [x] **HW02.3** Barvy a typografie odpovídají vzoru. Obě loga mají zvýrazněné „Web“, nadpis Our Features je viditelný a karty tvoří jeden svislý seznam.
+- [x] **HW02.4** Odkazy a tlačítko mění barvu při najetí myší i při ovládání klávesnicí.
 
 ## Požadavky jednotlivých modulů
 
@@ -45,6 +54,7 @@ Každému bodu odpovídá jeden scénář v [testech první úlohy](./tests/home
 - [x] **M6.1–M6.3** · Tři rozvržení, menu a obrázky pro různé hustoty. Ověřeny šířky 320, 375, 767, 768, 1024, 1157, 1158, 1440 a 1920 px.
 - [x] **23. 11. 2026** · Prošlo 19 scénářů v každém ze tří prohlížečů (57/57). Prettier, HTML-Validate a samostatná kontrola HTML a CSS pomocí Nu HTML Checkeru prošly bez chyb. Desktopové hero, mobilní stránka, menu a dialog byly rovněž vizuálně porovnány s Figmou.
 - [x] **24. 11. 2026** · Prošlo 6 scénářů pro první úlohu a 19 pro finální web v každém ze tří prohlížečů (75/75). Obě stránky prošly Prettierem, HTML-Validate a Nu HTML Checkerem.
+- [x] **29. 11. 2026** · Prošly 4 nové scénáře druhé úlohy v každém ze tří prohlížečů. Celkem prošlo 87/87 testů, Prettier a HTML-Validate.
 
 ## Předlohy šesti modulů
 
@@ -66,5 +76,5 @@ Každému bodu odpovídá jeden scénář v [testech první úlohy](./tests/home
 
 - [x] Kumulativní projekt se zdrojovými soubory, checklistem a testy.
 - [Repozitář](https://github.com/pavelvladimir/goit-markup-hw-06) · [První úloha na GitHub Pages](https://pavelvladimir.github.io/goit-markup-hw-06/) · [Finální web na GitHub Pages](https://pavelvladimir.github.io/goit-markup-hw-06/hw-06.html).
-- [ ] Šest samostatných repozitářů a jejich historická odevzdání. První a šestá úloha mají v této pracovní složce své vlastní HTML soubory.
-- [ ] Odevzdání odkazů a ZIPu do LMS.
+- [ ] Šest samostatných repozitářů a jejich historická odevzdání. V tomto repozitáři mají samostatnou stránku úlohy 1, 2 a 6.
+- [x] První úloha odevzdána do LMS.

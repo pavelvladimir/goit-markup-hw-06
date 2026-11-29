@@ -1,12 +1,12 @@
 # WebStudio
 
-У [першій роботі](./index.html) я розмітив сторінку на HTML. У [шостій роботі](./hw-06.html) додав адаптивну верстку, мобільне меню та форму замовлення послуги.
+У [першій роботі](./index.html) я розмітив сторінку на HTML. У [другій](./hw-02/index.html) додав стилі та портфоліо. У [шостій](./hw-06.html) додав адаптивну верстку, мобільне меню та форму замовлення послуги.
 
-GitHub Pages · [Перша робота](https://pavelvladimir.github.io/goit-markup-hw-06/) · [Фінальна версія за макетом Figma](https://pavelvladimir.github.io/goit-markup-hw-06/hw-06.html)
+GitHub Pages · [Перша робота](https://pavelvladimir.github.io/goit-markup-hw-06/) · [Друга робота](https://pavelvladimir.github.io/goit-markup-hw-06/hw-02/) · [Фінальна версія за макетом Figma](https://pavelvladimir.github.io/goit-markup-hw-06/hw-06.html)
 
 ## Локальний запуск
 
-Я використовую Node.js 22 і pnpm. Після запуску можна відкрити [першу роботу](http://127.0.0.1:8000/) або [адаптивну сторінку](http://127.0.0.1:8000/hw-06.html).
+Я використовую Node.js 22 і pnpm. Після запуску можна відкрити [першу роботу](http://127.0.0.1:8000/), [другу роботу](http://127.0.0.1:8000/hw-02/) або [адаптивну сторінку](http://127.0.0.1:8000/hw-06.html).
 
 ```sh
 pnpm install --frozen-lockfile

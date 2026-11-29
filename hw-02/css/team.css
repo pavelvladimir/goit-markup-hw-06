@@ -1,0 +1,19 @@
+.team {
+  background-color: var(--cloud);
+}
+
+.member {
+  background-color: #fff;
+}
+
+.member-name {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.member-name,
+.member-role {
+  text-align: center;
+}

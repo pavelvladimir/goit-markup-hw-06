@@ -1,0 +1,21 @@
+.nav-link {
+  color: var(--navy);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.contacts {
+  font-style: normal;
+}
+
+.contact-link {
+  color: var(--slate);
+  text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link:focus,
+.contact-link:hover,
+.contact-link:focus {
+  color: var(--ocean);
+}
