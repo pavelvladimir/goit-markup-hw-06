@@ -1,9 +1,13 @@
 .mobile-menu {
+  overflow-y: auto;
+  background: #fff;
+}
+.mobile-menu-container {
+  position: relative;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  min-height: 100%;
   padding: 72px 16px 40px;
-  background: #fff;
 }
 .mobile-menu .close-button {
   right: 24px;

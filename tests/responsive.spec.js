@@ -69,8 +69,12 @@ test("M6.3 · mobile menu fills the screen, navigates and closes at tablet width
   await expect(menu).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(await menu.boundingBox()).toEqual({ x: 0, y: 0, width: 320, height: 640 });
+  const panel = menu.locator(":scope > div").and(page.getByRole("dialog", { name: "Mobile menu" }));
+  await expect(panel.getByRole("button", { name: "Close menu" })).toBeFocused();
+  await expect(panel.locator(".menu-links a")).toHaveText(["Features", "Team", "Portfolio"]);
+  await expect(panel.locator("address a")).toHaveCount(2);
+  await expect(panel.locator(".social-link")).toHaveCount(4);
   await expect(menu.getByRole("link", { name: "Features" })).toBeVisible();
-  await expect(menu.locator(".social-link")).toHaveCount(4);
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await expect(trigger).toBeFocused();

@@ -48,6 +48,7 @@ test("M5.1 · class contract, backdrop, focus trap and all close paths", async (
   await order.click();
   const dialog = page.getByRole("dialog", { name: "Leave your contacts and we will call you back" });
   await expect(dialog).toBeVisible();
+  await expect(dialog.locator("p#modal-title")).toHaveText("Leave your contacts and we will call you back");
   await expect(bg).toHaveCSS("position", "fixed");
   const viewport = page.viewportSize(),
     frame = await bg.boundingBox(),
