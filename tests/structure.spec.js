@@ -14,7 +14,7 @@ test("M1.1 M1.2 · semantic structure, headings and links", async ({ page }) => 
   await expect(page.locator("#footer")).toHaveCount(1);
   await expect(page.locator(".logo")).toHaveCount(2);
   for (const logo of await page.locator(".logo").all()) {
-    await expect(logo).toHaveAttribute("href", "./hw-06.html");
+    await expect(logo).toHaveAttribute("href", "./index.html");
     await expect(logo.locator("span")).toHaveText("Web");
   }
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Effective Solutions for Your Business");
@@ -91,8 +91,8 @@ test("M1.2 M2.3 · all feature, team and portfolio cards match the content", asy
 });
 
 test("M2.1 M2.2 M4.3 · project structure, CSS imports and conventions", async ({ page }) => {
-  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(1);
-  await expect(page.locator('link[rel="stylesheet"]')).toHaveAttribute("href", "./css/main.css");
+  await expect(page.locator('link[rel="stylesheet"][href^="./"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="stylesheet"][href^="./"]')).toHaveAttribute("href", "./css/main.css");
   await expect(page.locator("style, [style]")).toHaveCount(0);
   const order = ["common", "header", "hero", "features", "team", "portfolio", "footer", "modal", "mobile-menu"];
   const main = fs.readFileSync("css/main.css", "utf8");
@@ -104,11 +104,12 @@ test("M2.1 M2.2 M4.3 · project structure, CSS imports and conventions", async (
   for (const [, value] of styles.matchAll(/transition:\s*([^;]+);/g)) {
     for (const property of value.split(",")) expect(property.trim()).toMatch(/^[a-z-]+\s+var\(--motion\)$/);
   }
-  expect(styles).toContain("./vendor/modern-normalize.min.css");
-  expect(fs.readFileSync("css/vendor/modern-normalize.min.css", "utf8")).toContain("modern-normalize v3.0.1");
-  const fontUrls = styles.match(/https:\/\/fonts\.googleapis\.com[^"]+/g);
-  expect(fontUrls).toHaveLength(1);
-  expect(fontUrls[0]).toMatch(/family=Raleway.*family=Roboto/);
+  await expect(page.locator('link[href*="modern-normalize.min.css"]')).toHaveAttribute("href", /^https:/);
+  await expect(page.locator('link[rel="preconnect"]')).toHaveCount(2);
+  await expect(page.locator('link[rel="stylesheet"][href*="fonts.googleapis.com"]')).toHaveAttribute(
+    "href",
+    /family=Raleway.*family=Roboto/,
+  );
   expect(fs.existsSync(".prettierrc")).toBe(true);
   const classes = await page.locator("[class]").evaluateAll((nodes) => nodes.flatMap((n) => Array.from(n.classList)));
   for (const name of classes) expect(name).toMatch(/^[a-z]+(?:-[a-z]+)*$/);
